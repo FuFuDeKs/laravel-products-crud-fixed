@@ -25,6 +25,12 @@
                 <td>
                     <a href="{{ route('products.show', $product->id) }}" class="btn btn-view">View</a>
                     <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">Edit</a>
+                    <!-- <a href="{{ route('products.archive', $product->id) }}" class="btn btn-view">Archive</a> -->
+                    <form action="{{ route('products.archive', $product->id) }}" method="POST">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('Archive this product?')">Archive</button>
+                    </form>
                     <form action="{{ route('products.delete', $product->id) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')

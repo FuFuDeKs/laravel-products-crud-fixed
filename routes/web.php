@@ -16,3 +16,5 @@ Route::put('/products/{product}', [ProductController::class, 'update'])->name('p
 Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('products.delete');
 Route::patch('/products/{product}/', [ProductController::class, 'updateStatus'])->name('products.updateStatus');
 
+Route::put('/products/{product}/archive', [ProductController::class, 'archive'])->name('products.archive');
+

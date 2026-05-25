@@ -97,4 +97,10 @@ class ProductController extends Controller
 
         return redirect()->route('products.show', $product)->with('success', 'Product`s status updated successfully.');
     }
+    public function archive(Request $request, Product $product)
+    {
+        $product->update();
+
+        return redirect()->route('products.show', $product)->with('success', 'Product is archivated');
+    }
 }
